@@ -221,9 +221,11 @@ type viewJSONBranch struct {
 }
 
 type viewJSONPR struct {
-	Number int    `json:"number"`
-	URL    string `json:"url,omitempty"`
-	State  string `json:"state"`
+	Number           int    `json:"number"`
+	URL              string `json:"url,omitempty"`
+	State            string `json:"state"`
+	MergeStateStatus string `json:"mergeStateStatus,omitempty"`
+	ReviewDecision   string `json:"reviewDecision,omitempty"`
 }
 
 func viewJSON(cfg *config.Config, s *stack.Stack, currentBranch string) error {
@@ -260,9 +262,11 @@ func viewJSON(cfg *config.Config, s *stack.Stack, currentBranch string) error {
 				state = "QUEUED"
 			}
 			jb.PR = &viewJSONPR{
-				Number: b.PullRequest.Number,
-				URL:    b.PullRequest.URL,
-				State:  state,
+				Number:           b.PullRequest.Number,
+				URL:              b.PullRequest.URL,
+				State:            state,
+				MergeStateStatus: b.PullRequest.MergeStateStatus,
+				ReviewDecision:   b.PullRequest.ReviewDecision,
 			}
 		}
 

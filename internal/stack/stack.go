@@ -22,6 +22,9 @@ type PullRequestRef struct {
 	ID     string `json:"id,omitempty"`
 	URL    string `json:"url,omitempty"`
 	Merged bool   `json:"merged,omitempty"`
+
+	MergeStateStatus string `json:"-"`
+	ReviewDecision   string `json:"-"`
 }
 
 // BranchRef represents a branch and its associated commit hash.

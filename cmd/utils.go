@@ -379,10 +379,12 @@ func syncStackPRs(cfg *config.Config, s *stack.Stack) map[string]*github.PRDetai
 				if pr != nil && pr.State != "CLOSED" {
 					// PR is open or merged — keep it
 					res.pullRequest = &stack.PullRequestRef{
-						Number: pr.Number,
-						ID:     pr.ID,
-						URL:    pr.URL,
-						Merged: pr.Merged,
+						Number:           pr.Number,
+						ID:               pr.ID,
+						URL:              pr.URL,
+						Merged:           pr.Merged,
+						MergeStateStatus: pr.MergeStateStatus,
+						ReviewDecision:   pr.ReviewDecision,
 					}
 					res.queued = pr.IsQueued()
 					res.details = prDetailsFromPR(pr)
@@ -403,9 +405,11 @@ func syncStackPRs(cfg *config.Config, s *stack.Stack) map[string]*github.PRDetai
 				return
 			}
 			res.pullRequest = &stack.PullRequestRef{
-				Number: pr.Number,
-				ID:     pr.ID,
-				URL:    pr.URL,
+				Number:           pr.Number,
+				ID:               pr.ID,
+				URL:              pr.URL,
+				MergeStateStatus: pr.MergeStateStatus,
+				ReviewDecision:   pr.ReviewDecision,
 			}
 			res.queued = pr.IsQueued()
 			// FindPRForBranch only returns OPEN PRs
@@ -582,10 +586,12 @@ func syncStackPRsFromRemote(client github.ClientOps, s *stack.Stack) (map[string
 			continue
 		}
 		b.PullRequest = &stack.PullRequestRef{
-			Number: pr.Number,
-			ID:     pr.ID,
-			URL:    pr.URL,
-			Merged: pr.Merged,
+			Number:           pr.Number,
+			ID:               pr.ID,
+			URL:              pr.URL,
+			Merged:           pr.Merged,
+			MergeStateStatus: pr.MergeStateStatus,
+			ReviewDecision:   pr.ReviewDecision,
 		}
 		b.Queued = pr.IsQueued()
 		details[b.Branch] = prDetailsFromPR(pr)

@@ -35,6 +35,8 @@ type PullRequest struct {
 	BaseRefName      string            `graphql:"baseRefName"`
 	IsDraft          bool              `graphql:"isDraft"`
 	Merged           bool              `graphql:"merged"`
+	MergeStateStatus string            `graphql:"mergeStateStatus"`
+	ReviewDecision   string            `graphql:"reviewDecision"`
 	MergeQueueEntry  *MergeQueueEntry  `graphql:"mergeQueueEntry"`
 	AutoMergeRequest *AutoMergeRequest `graphql:"autoMergeRequest"`
 }
@@ -107,6 +109,8 @@ func (c *Client) FindPRForBranch(branch string) (*PullRequest, error) {
 					Body             string            `graphql:"body"`
 					BaseRefName      string            `graphql:"baseRefName"`
 					IsDraft          bool              `graphql:"isDraft"`
+					MergeStateStatus string            `graphql:"mergeStateStatus"`
+					ReviewDecision   string            `graphql:"reviewDecision"`
 					MergeQueueEntry  *MergeQueueEntry  `graphql:"mergeQueueEntry"`
 					AutoMergeRequest *AutoMergeRequest `graphql:"autoMergeRequest"`
 				}
@@ -138,6 +142,8 @@ func (c *Client) FindPRForBranch(branch string) (*PullRequest, error) {
 		Body:             n.Body,
 		BaseRefName:      n.BaseRefName,
 		IsDraft:          n.IsDraft,
+		MergeStateStatus: n.MergeStateStatus,
+		ReviewDecision:   n.ReviewDecision,
 		MergeQueueEntry:  n.MergeQueueEntry,
 		AutoMergeRequest: n.AutoMergeRequest,
 	}, nil
@@ -356,6 +362,8 @@ func (c *Client) FindPRByNumber(number int) (*PullRequest, error) {
 				BaseRefName      string            `graphql:"baseRefName"`
 				IsDraft          bool              `graphql:"isDraft"`
 				Merged           bool              `graphql:"merged"`
+				MergeStateStatus string            `graphql:"mergeStateStatus"`
+				ReviewDecision   string            `graphql:"reviewDecision"`
 				MergeQueueEntry  *MergeQueueEntry  `graphql:"mergeQueueEntry"`
 				AutoMergeRequest *AutoMergeRequest `graphql:"autoMergeRequest"`
 			} `graphql:"pullRequest(number: $number)"`
@@ -387,6 +395,8 @@ func (c *Client) FindPRByNumber(number int) (*PullRequest, error) {
 		BaseRefName:      n.BaseRefName,
 		IsDraft:          n.IsDraft,
 		Merged:           n.Merged,
+		MergeStateStatus: n.MergeStateStatus,
+		ReviewDecision:   n.ReviewDecision,
 		MergeQueueEntry:  n.MergeQueueEntry,
 		AutoMergeRequest: n.AutoMergeRequest,
 	}, nil

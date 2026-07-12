@@ -161,10 +161,15 @@ func TestViewJSON_BranchFields(t *testing.T) {
 				PullRequest: &stack.PullRequestRef{Number: 42, URL: "https://github.com/o/r/pull/42", Merged: true},
 			},
 			{
-				Branch:      "feat/02",
-				Head:        "ccc333",
-				Base:        "bbb222",
-				PullRequest: &stack.PullRequestRef{Number: 43, URL: "https://github.com/o/r/pull/43"},
+				Branch: "feat/02",
+				Head:   "ccc333",
+				Base:   "bbb222",
+				PullRequest: &stack.PullRequestRef{
+					Number:           43,
+					URL:              "https://github.com/o/r/pull/43",
+					MergeStateStatus: "BLOCKED",
+					ReviewDecision:   "REVIEW_REQUIRED",
+				},
 			},
 		},
 	}
@@ -206,6 +211,8 @@ func TestViewJSON_BranchFields(t *testing.T) {
 	require.NotNil(t, b1.PR)
 	assert.Equal(t, 43, b1.PR.Number)
 	assert.Equal(t, "OPEN", b1.PR.State)
+	assert.Equal(t, "BLOCKED", b1.PR.MergeStateStatus)
+	assert.Equal(t, "REVIEW_REQUIRED", b1.PR.ReviewDecision)
 }
 
 // TestViewShort_ActiveStack verifies that --short output contains all branch
