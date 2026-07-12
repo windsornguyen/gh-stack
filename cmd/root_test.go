@@ -38,4 +38,5 @@ func TestRootCmd_HelpOutput(t *testing.T) {
 	assert.Contains(t, output, "Stack management:")
 	assert.Contains(t, output, "Learn more:")
 	assert.Contains(t, output, "https://gh.io/stacks")
+	assert.NotContains(t, output, "--adopt")
 }
