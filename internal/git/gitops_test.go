@@ -86,6 +86,22 @@ func withGitDir(t *testing.T, dir string) func() {
 	return func() { _ = os.Chdir(old) }
 }
 
+func TestHasUncommittedChangesIgnoresUntrackedFiles(t *testing.T) {
+	_, cloneDir := setupBareAndClone(t)
+	restore := withGitDir(t, cloneDir)
+	defer restore()
+
+	writeFile(t, cloneDir, "untracked.txt", "new")
+	dirty, err := (&defaultOps{}).HasUncommittedChanges()
+	require.NoError(t, err)
+	assert.False(t, dirty)
+
+	writeFile(t, cloneDir, "init.txt", "changed")
+	dirty, err = (&defaultOps{}).HasUncommittedChanges()
+	require.NoError(t, err)
+	assert.True(t, dirty)
+}
+
 // remoteBranchSHA returns the SHA of a branch on the bare remote.
 func remoteBranchSHA(t *testing.T, bareDir, branch string) string {
 	t.Helper()

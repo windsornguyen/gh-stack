@@ -620,7 +620,7 @@ func (d *defaultOps) CherryPickContinue() error {
 }
 
 func (d *defaultOps) HasUncommittedChanges() (bool, error) {
-	out, err := run("status", "--porcelain")
+	out, err := run("status", "--porcelain", "--untracked-files=no")
 	if err != nil {
 		return false, err
 	}
