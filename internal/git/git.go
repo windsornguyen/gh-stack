@@ -83,7 +83,7 @@ func rebaseContinueOnce(opts RebaseOpts) error {
 func tryAutoResolveRebase(originalErr error, opts RebaseOpts) error {
 	for i := 0; i < 1000; i++ {
 		if !IsRebaseInProgress() {
-			return nil
+			return originalErr
 		}
 		conflicts, err := ConflictedFiles()
 		if err != nil {
