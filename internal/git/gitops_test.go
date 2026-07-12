@@ -70,6 +70,16 @@ func setupBareAndClone(t *testing.T) (string, string) {
 	return bareDir, cloneDir
 }
 
+func TestRebaseOntoReportsFailureBeforeRebaseStarts(t *testing.T) {
+	_, cloneDir := setupBareAndClone(t)
+	restore := withGitDir(t, cloneDir)
+	defer restore()
+
+	err := (&defaultOps{}).RebaseOnto("main", "main", "missing", RebaseOpts{})
+	require.Error(t, err)
+	assert.False(t, (&defaultOps{}).IsRebaseInProgress())
+}
+
 // writeFile creates or overwrites a file in dir.
 func writeFile(t *testing.T, dir, name, content string) {
 	t.Helper()
