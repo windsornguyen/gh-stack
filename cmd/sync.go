@@ -270,8 +270,10 @@ func runSync(cfg *config.Config, opts *syncOptions) error {
 		}
 	}
 
+	removeCompletedStack := false
 	if doPrune {
 		merged := s.MergedBranches()
+		removeCompletedStack = len(s.Branches) > 0 && len(merged) == len(s.Branches)
 		var prunable []string
 		for _, b := range merged {
 			if git.BranchExists(b.Branch) {
@@ -308,6 +310,7 @@ func runSync(cfg *config.Config, opts *syncOptions) error {
 			for _, name := range prunable {
 				if err := git.DeleteBranch(name, true); err != nil {
 					cfg.Warningf("Failed to delete %s: %v", name, err)
+					removeCompletedStack = false
 				} else {
 					cfg.Successf("Pruned %s (merged)", name)
 					pruned++
@@ -330,7 +333,11 @@ func runSync(cfg *config.Config, opts *syncOptions) error {
 	}
 
 	// --- Step 7: Update base SHAs and save ---
-	updateBaseSHAs(s)
+	if removeCompletedStack {
+		sf.RemoveStack(sf.IndexOfStack(s))
+	} else {
+		updateBaseSHAs(s)
+	}
 
 	if err := stack.Save(gitDir, sf); err != nil {
 		return handleSaveError(cfg, err)

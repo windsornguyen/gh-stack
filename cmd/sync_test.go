@@ -1353,6 +1353,9 @@ func TestSync_Prune_SwitchesToTrunkWhenAllMerged(t *testing.T) {
 	// Should have switched to trunk since all branches are merged
 	assert.Equal(t, "main", checkoutTarget)
 	assert.Contains(t, output, "Pruned 2 merged branches")
+	sf, err := stack.Load(tmpDir)
+	require.NoError(t, err)
+	assert.Empty(t, sf.Stacks)
 }
 
 // TestSync_NoPrune_DoesNotDeleteBranches verifies that without --prune,
